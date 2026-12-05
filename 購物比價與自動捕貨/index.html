@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同規格日用品到價提醒與模擬補貨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>同規格日用品到價提醒與模擬補貨</h1>
+    <p class="subtitle">驗證「含運單價」、防重複通知與「待確認清單 → 模擬訂單」流程</p>
+
+    <!-- 快捷驗證按鈕 -->
+    <div class="card">
+      <h2>快速驗證情境</h2>
+      <div class="btn-row">
+        <button id="btn-case-a-small" type="button">案例 A-1：小包特價（未達免運）</button>
+        <button id="btn-case-a-large" type="button">案例 A-2：大包免運（降價且缺貨）</button>
+        <button id="btn-case-b-dup" type="button">案例 B：同一價格重複讀取一次</button>
+        <button id="btn-reset" type="button" class="secondary">重設狀態</button>
+      </div>
+    </div>
+
+    <!-- 庫存與快照輸入區 -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>商品與庫存設定</h2>
+        <label>規格 Key
+          <input id="specKey" type="text" value="衛生紙_120抽_單包" />
+        </label>
+        <label>商品名稱
+          <input id="displayName" type="text" value="XX 抽取式衛生紙（120抽）" />
+        </label>
+        <label>平台
+          <input id="platform" type="text" value="momo" />
+        </label>
+        <label>現有庫存（包）
+          <input id="currentStock" type="number" value="2" min="0" />
+        </label>
+        <label>補貨門檻（包）
+          <input id="reorderThreshold" type="number" value="3" min="0" />
+        </label>
+        <label>歷史基準含運單價（元/包）
+          <input id="baselineUnitPrice" type="number" step="0.1" value="15" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>本次讀取價格快照</h2>
+        <label>抓取時間（ISO 格式）
+          <input id="fetchedAt" type="text" value="2026-12-05T10:00:00" />
+        </label>
+        <label>方案售價（元）
+          <input id="itemPrice" type="number" step="0.1" value="312" />
+        </label>
+        <label>方案內含份數（包/組）
+          <input id="unitCount" type="number" value="24" min="1" />
+        </label>
+        <label>平台免運門檻（元）
+          <input id="freeShippingThreshold" type="number" value="599" />
+        </label>
+        <label>未達免運運費（元）
+          <input id="baseShippingFee" type="number" value="80" />
+        </label>
+        <label class="checkbox-row">
+          <input id="isFreeShippingItem" type="checkbox" checked />
+          本商品/組合本身免運
+        </label>
+        <button id="btn-evaluate" type="button" class="primary">執行單價計算與比對</button>
+      </div>
+    </div>
+
+    <!-- 運算結果與通知狀態 -->
+    <div class="card">
+      <h2>計算與通知紀錄</h2>
+      <div id="statusBox" class="status-box">尚未執行比價。</div>
+      <div class="meta-row">
+        <span>通知累計次數：<strong id="notifyCount">0</strong></span>
+        <span>上次通知含運單價：<strong id="lastNotifiedPrice">-</strong></span>
+        <span>上次通知時間：<strong id="lastNotifiedAt">-</strong></span>
+      </div>
+    </div>
+
+    <!-- 待確認補貨清單 -->
+    <div class="card">
+      <h2>待確認補貨清單</h2>
+      <div id="pendingListBox">目前沒有待確認補貨清單。</div>
+    </div>
+
+    <!-- 模擬訂單紀錄 -->
+    <div class="card">
+      <h2>已確認模擬訂單</h2>
+      <div id="ordersBox">尚無模擬訂單。</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
