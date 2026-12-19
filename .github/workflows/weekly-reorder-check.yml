@@ -1,0 +1,55 @@
+name: 每週日用品補貨檢查
+
+on:
+  schedule:
+    # GitHub Actions 使用 UTC：每週一 01:00 UTC = 台北時間週一 09:00
+    - cron: "0 1 * * 1"
+  workflow_dispatch: # 也可以在 GitHub 的 Actions 頁面手動執行
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 日用品日常採購
+    steps:
+      - name: 取出程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 執行測試
+        run: python -m unittest discover -s tests -v
+
+      - name: 產生補貨建議
+        id: plan
+        run: >
+          python -m src.main check
+          --output-json order_plan.json
+          --output-md order_plan.md
+
+      - name: 保存補貨建議檔案
+        uses: actions/upload-artifact@v4
+        with:
+          name: reorder-plan
+          path: |
+            日用品日常採購/order_plan.json
+            日用品日常採購/order_plan.md
+
+      - name: 需要補貨時開 Issue 等待確認
+        if: steps.plan.outputs.has_items == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create reorder --color 0E8A16 --description "日用品補貨" --force || true
+          gh issue create \
+            --title "日用品補貨建議 $(date +%F)" \
+            --body-file order_plan.md \
+            --label reorder
