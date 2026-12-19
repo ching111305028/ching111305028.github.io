@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "category": "紙品",
+      "daily_usage": 1.2,
+      "name": "衛生紙",
+      "pack_price": 299,
+      "pack_size": 12,
+      "preferred_store": "",
+      "reorder_point": 8,
+      "stock": 6,
+      "target_stock": 36,
+      "usage_history": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "category": "清潔",
+      "daily_usage": 0.05,
+      "name": "洗衣精",
+      "pack_price": 349,
+      "pack_size": 1,
+      "preferred_store": "",
+      "reorder_point": 1,
+      "stock": 1,
+      "target_stock": 2,
+      "usage_history": [
+        0,
+        0,
+        0.1,
+        0,
+        0,
+        0.1,
+        0
+      ]
+    },
+    {
+      "category": "個人清潔",
+      "daily_usage": 0.03,
+      "name": "牙膏",
+      "pack_price": 129,
+      "pack_size": 1,
+      "preferred_store": "",
+      "reorder_point": 1,
+      "stock": 3,
+      "target_stock": 4,
+      "usage_history": []
+    },
+    {
+      "category": "清潔",
+      "daily_usage": 1,
+      "name": "垃圾袋",
+      "pack_price": 99,
+      "pack_size": 30,
+      "preferred_store": "",
+      "reorder_point": 15,
+      "stock": 10,
+      "target_stock": 60,
+      "usage_history": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "category": "個人清潔",
+      "daily_usage": 0.04,
+      "name": "洗髮精",
+      "pack_price": 259,
+      "pack_size": 1,
+      "preferred_store": "",
+      "reorder_point": 1,
+      "stock": 2,
+      "target_stock": 3,
+      "usage_history": []
+    }
+  ],
+  "settings": {
+    "budget_cap": 2000,
+    "currency": "TWD",
+    "lead_time_days": 2,
+    "safety_days": 3
+  }
+}
